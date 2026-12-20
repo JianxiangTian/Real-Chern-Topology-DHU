@@ -48,7 +48,7 @@ To recompute **all cells at one size**, run `python verify.py all --size 64`. Re
 python verify.py sweep
 ```
 
-This reads the stored odd counts for the 22 gapped cases in Tables S5 and S8. Six have a nonzero first index, including three with second index 1. None of the 22 meets the orientable real Chern criterion. Eight numerical nodes have no assigned bundle indices. This check uses only the Python standard library.
+This reads the stored odd counts for the 22 gapped cases in Tables S4 and S5. Six have a nonzero first index, including three with second index 1. None of the 22 meets the orientable real Chern criterion. Eight numerical nodes have no assigned bundle indices. This check uses only the Python standard library.
 
 ## Scope and provenance
 

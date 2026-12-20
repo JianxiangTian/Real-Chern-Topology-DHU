@@ -1,6 +1,6 @@
 # Data guide
 
-File names below refer to the contents of [Verification_R1_v3.zip](Verification_R1_v3.zip). The numbering follows the revised manuscript. In file patterns, N is 64, 128, 256, 512 or 768. Distances and gaps are in model energy units.
+File names below refer to the contents of [Verification_R1_v3.zip](Verification_R1_v3.zip). Numbering follows revision R1 v6. The fixed-energy sweep and nonorientable subset are now Tables S4 and S5 (formerly S5 and S8). Open-boundary diagnostics are now Table S8 (formerly S4). The verification archive and numerical results are unchanged. In file patterns, N is 64, 128, 256, 512 or 768. Distances and gaps are in model energy units.
 
 ## Five finite examples
 
@@ -26,7 +26,7 @@ The kernel proposes numerical bases with NumPy and checks bounds using Arb and A
 | --- | --- |
 | ledger.csv, matching.csv | Independent cohort of 8,431 pairs. Primary, refined and fixed-energy outcomes use H for hit, M for miss and U for unresolved. Matching diagnostics include first-shell values and distribution distances. See Table IV, Table S6 and Appendix A. |
 | windows.csv, stats.json | Additional zero-energy checks and paired statistics for the original and independent cohorts. The additional test relaxes the positive target. Keep it separate from the fixed-energy comparison. |
-| B_verified.json, B_geometry_snapshot.json | Four control floors in Fig. 4(b) and Tables S5 and S8. The stored spectral distances are one-sided. Double them to obtain full gaps. Geometry entries give first-shell values followed by control mean, DHU mean and distribution distance for each descriptor. The rejected start 831003 at 0.20 is outside the sweep denominator. |
+| B_verified.json, B_geometry_snapshot.json | Four control floors in Fig. 4(b) and Tables S4 and S5. The stored spectral distances are one-sided. Double them to obtain full gaps. Geometry entries give first-shell values followed by control mean, DHU mean and distribution distance for each descriptor. The rejected start 831003 at 0.20 is outside the sweep denominator. |
 | g2.csv, g0.csv | Headerless DHU and control data for Fig. 8. Columns are seed, lower and upper full-gap bounds. Each distribution conditions on the corresponding refined hits. |
 | trace.csv, endpoint.csv, spectral.csv | Deformation and response diagnostics for Fig. 7, Appendix B and Table S7. In endpoint masks, bits 1, 2 and 4 restore spectral response, the physical graph and the final twist. spectral.csv contains the physical path at t = 0.05 and fixed graph at t = 1. |
 

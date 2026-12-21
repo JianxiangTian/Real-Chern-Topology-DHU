@@ -1,25 +1,42 @@
 # Real Chern topology in disordered hyperuniform networks
 
-Verification materials for **Gapped real Chern topology in disordered hyperuniform networks without a parent lattice**  
+Verification code and data for **Gapped real Chern topology in disordered hyperuniform networks without a parent lattice**
+
 Jianxiang Tian and Yuan Liu
 
-This repository accompanies the five finite networks in Tables I and II. It contains the coordinates, the 112-bit ball-arithmetic verification code, the bounds for each of 27,002 terminal squares, and the odd-parity records at 20 inversion-invariant twists. It also contains selected data for the paired numerical comparisons.
+The five networks in Tables I and II have 64, 128, 256, 512 and 768 centers. At the onsite energy selected for each network, the occupied and unoccupied states remain separated over the entire boundary-twist torus. All five networks have $w_1=(0,0)$ and $w_2=1$.
 
-[Download the verification archive](Verification_R1_v3.zip) · [Inspect the summary](source/parity.csv) · [Read the numerical kernel](source/kernel.py) · [Browse the file guide](DATA.md)
+[Verification archive](Verification_R1_v3.zip) · [Results for the five networks](source/parity.csv) · [Numerical kernel](source/kernel.py) · [Guide to the data and tables](DATA.md)
 
-## Verify the results
+## Verify the five networks
 
-Download the entire repository and extract it. In a terminal, enter the folder containing `verify.py`. Leave the inner ZIP intact. The filename is the one cited in the manuscript. Use Python 3.12 in a fresh environment. On Windows, activate the environment with the command shown in the comment instead of the Unix command.
+Download and extract the repository, then open a terminal in the directory containing `verify.py`. Keep `Verification_R1_v3.zip` intact. The driver extracts it into a temporary directory and checks its contents before running the requested calculation.
 
-```sh
+Use Python 3.12 with assertions enabled. The [requirements file](requirements.txt) specifies NumPy 2.3.5 and python-flint 0.9.0.
+
+**Windows PowerShell**
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate
-# Windows PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python verify.py quick
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe verify.py quick
 ```
 
-The quick check verifies the archive and file hashes, checks the readable source copies against the archive, tests coverage with disjoint interiors, evaluates the sufficient inequalities using **stored** enclosures and checks the parity summaries. It does not recompute singular decompositions or reconstruct the parity matrices. The expected five result lines are
+**Linux and macOS**
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python verify.py quick
+```
+
+In the commands below, `python` denotes the interpreter in this environment.
+
+### Check the stored bounds
+
+The `quick` command checks file hashes and compares the three scripts in [source](source/) with their archived copies. It verifies that the 27,002 terminal squares cover the five twist tori with disjoint interiors, evaluates the gap inequalities from the stored enclosures and checks the parity records at all 20 inversion-invariant twists.
+
+Each output row gives the number of centers, the number of terminal squares and the four occupied odd-parity counts in Table II order.
 
 ```text
 64 1822 [65, 63, 65, 65] PASS
@@ -27,31 +44,36 @@ The quick check verifies the archive and file hashes, checks the readable source
 256 8416 [257, 255, 257, 257] PASS
 512 6580 [513, 513, 513, 511] PASS
 768 6418 [768, 768, 766, 768] PASS
+quick: PASS
 ```
-
-The last line should read `quick: PASS`. Each example has first indices (0, 0) and second index 1. Each uses its own onsite energy. The finite examples do not establish a uniform gap in the thermodynamic limit.
 
 ### Recompute from coordinates
 
-```sh
-python verify.py cell --size 64 --row 0
-python verify.py parity --size 64
-```
+The kernel uses NumPy to propose numerical bases and 112-bit ball arithmetic to verify the bounds in Appendix C. The following commands reproduce individual parts of the calculation.
 
-The first command rebuilds the matrix estimates for the first data row of `certified64.csv` (cell ID 525). The second recomputes the four odd-sector counts. Both also run the summary checks. Row numbers start at zero and differ from cell IDs. Small differences in the successful subspace rank or verified margin are possible across numerical libraries. The margin must be strictly positive.
+| Command | Calculation |
+| --- | --- |
+| `python verify.py cell --size 64 --row 0` | Rebuild the first square in `certified64.csv` (cell 525). |
+| `python verify.py cell --size 512 --row 12` | Rebuild cell 2594, which has the smallest archived margin in Table S1. |
+| `python verify.py parity --size 64` | Recompute the four occupied odd-parity counts for the 64-center network. |
+| `python verify.py all --size 64` | Recompute the gap bounds on all 1,822 terminal squares for that network. |
 
-To recompute **all cells at one size**, run `python verify.py all --size 64`. Repeat with 128, 256, 512 and 768 for the other sizes. Run `parity` separately for each size. Full recomputation can take substantial time and memory. The default quick check never starts it. The driver uses temporary files and writes results to the terminal. Redirect output to a file to retain a log. Run with assertions enabled, without `-O` or `PYTHONOPTIMIZE`.
+Row indices start at zero after the CSV header. The `id` column identifies the cell. For cell 2594 the archived margin is approximately $1.07339\times10^{-6}$. Numerical libraries can select different retained ranks. A successful check requires a strictly positive margin.
 
-### Check the structural sweep
+Run `all` and `parity` separately for each network size. Full recomputation can take substantial time and memory. The driver writes results to the terminal.
+
+## Check the structural sweep
 
 ```sh
 python verify.py sweep
 ```
 
-This reads the stored odd counts for the 22 gapped cases in Tables S4 and S5. Six have a nonzero first index, including three with second index 1. None of the 22 meets the orientable real Chern criterion. Eight numerical nodes have no assigned bundle indices. This check uses only the Python standard library.
+This command uses the Python standard library to evaluate the Stiefel–Whitney indices from the stored odd-parity counts in Tables S4 and S5. Of the 22 gapped networks, 16 have $w_1=(0,0)$ and $w_2=0$. The six nonorientable networks divide equally between $w_2=0$ and $w_2=1$. The command prints `sweep: PASS` after checking these counts.
 
-## Scope and provenance
+## Find the paired comparisons
 
-The input archive is the fixed verification dataset referenced in the data availability statement. Its SHA-256 is `7bf59f6040888dc0e2e2a75585f39fb38911ace7327d9bc4fffd28080a6e154b`. The driver checks this digest before extraction. The [source directory](source/) mirrors the archived scripts and summary for browsing. Run the driver from the repository root because these copies alone omit the data. Alternatively, extract the inner ZIP into a separate folder and follow its README.txt.
+The ensemble calculations in Sec. V use double precision. For the 8,431 independent pairs, Table IV uses the `refined` rows of `ledger.csv`. Table S6 compares those outcomes with the fixed-energy and zero-energy tests. The [data guide](DATA.md#paired-networks) explains how to select the records, reproduce the paired counts and read the data for Figs. 4, 7 and 8.
 
-The statistical datasets support numerical comparisons under the stated search protocol. The interval proof applies to the five selected examples only. The repository does not regenerate all ensembles, Wilson loops, or figures. See [DATA.md](DATA.md) for the mapping to the paper.
+## Archive integrity
+
+The SHA-256 digest of `Verification_R1_v3.zip` is `7bf59f6040888dc0e2e2a75585f39fb38911ace7327d9bc4fffd28080a6e154b`. The driver verifies this digest and the 52 entries in `SHA256.txt`.
